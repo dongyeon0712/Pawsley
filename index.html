@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawsley — Food, Treats & Everyday Dog Goods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --peach:#FDC3AC; --peach-deep:#F9A88A; --coral:#F47A55; --orange:#FF8A5B;
+    --mint:#9EE0DA; --teal:#6FCFCB; --yellow:#FFD84D; --sun:#FFE27A;
+    --blue:#2F8FEA; --sky:#5BB6F5;
+    --ink:#1F2340; --muted:#A3A7B7; --line:#EEF0F4;
+    --bg:#FFF6F1; --card:#FFFFFF; --error:#E5484D;
+    --radius:28px; --shadow:0 14px 40px rgba(244,122,85,.14), 0 2px 6px rgba(31,35,64,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.brand{font-family:"Fredoka","Nunito",sans-serif;letter-spacing:-.01em;margin:0}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(255,246,241,.85);backdrop-filter:blur(10px)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{font-size:28px;font-weight:700;color:var(--coral);display:flex;align-items:center;gap:10px}
+  .brand-dot{width:34px;height:34px;border-radius:50%;background:var(--yellow);display:grid;place-items:center}
+  .nav-links{display:flex;gap:28px;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+  .nav-links a{padding:8px 0;border-bottom:3px solid transparent}
+  .nav-links a.active{border-color:var(--coral)}
+  .cart-btn{display:flex;align-items:center;gap:8px;background:var(--card);padding:10px 16px;border-radius:999px;font-weight:800;box-shadow:var(--shadow)}
+  .badge{background:var(--coral);color:#fff;border-radius:999px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+
+  .view{display:none;animation:rise .35s ease}
+  .view.on{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* HERO */
+  .hero{margin:24px 0 56px;background:var(--peach);border-radius:40px;overflow:hidden;position:relative;display:grid;grid-template-columns:1.1fr 1fr;min-height:460px}
+  .hero::after{content:"";position:absolute;right:-6px;top:0;bottom:0;width:18px;background:var(--mint);border-radius:0 40px 40px 0}
+  .hero-copy{padding:56px 48px;display:flex;flex-direction:column;justify-content:center;gap:20px;position:relative;z-index:1}
+  .hero-copy h1{font-size:clamp(44px,6vw,76px);color:#fff;line-height:.95;font-weight:700}
+  .hero-copy p{font-size:18px;font-weight:600;color:#7a3c26;max-width:400px;margin:0}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#fff;font-weight:800;padding:16px 28px;border-radius:999px;font-size:16px;box-shadow:0 10px 24px rgba(244,122,85,.35);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+  .btn.full{width:100%;justify-content:center}
+  .hero-art{position:relative;display:grid;place-items:center}
+  .hero-card{position:absolute;left:24px;bottom:28px;background:#fff;border-radius:24px;padding:16px 20px;box-shadow:var(--shadow);width:270px}
+  .need{display:flex;align-items:center;gap:14px;padding:6px 0}
+  .need-ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+  .need b{font-size:14px;display:block}
+  .bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+  .bar span{display:block;height:100%;background:var(--yellow);border-radius:9px}
+
+  .section-title{font-size:34px;font-weight:600;margin-bottom:8px}
+  .sub{color:var(--muted);font-weight:700;margin:0 0 28px}
+  .needs-row{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:64px}
+  .need-bubble{display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:800;font-size:13px;letter-spacing:.06em}
+  .bubble{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+
+  .promo{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:72px}
+  .promo div{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .promo h3{font-size:20px;margin:14px 0 6px}
+  .promo p{margin:0;color:#6b6f85;font-weight:600}
+
+  /* SHOP */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 28px}
+  .tab{padding:10px 20px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--ink)}
+  .tab.on{background:var(--peach);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:80px}
+  .card{background:#fff;border-radius:var(--radius);padding:16px 16px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;position:relative}
+  .card .art{border-radius:20px;aspect-ratio:1/1;display:grid;place-items:center}
+  .card .tag{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .card h3{font-size:18px;font-weight:600;line-height:1.2}
+  .card .price{font-weight:800;font-size:17px}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+  .card .soon{font-size:12px;font-weight:800;color:var(--muted)}
+  a.card{transition:transform .2s, box-shadow .2s;outline-offset:4px}
+  a.card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(244,122,85,.25)}
+  a.card .go{width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center}
+  .ribbon{position:absolute;top:26px;left:26px;background:var(--yellow);font-weight:800;font-size:11px;padding:5px 10px;border-radius:999px;letter-spacing:.06em}
+
+  /* PRODUCT */
+  .crumb{display:inline-flex;align-items:center;gap:8px;font-weight:800;margin:20px 0}
+  .pd{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:80px}
+  .pd-art{background:var(--peach);border-radius:40px;display:grid;place-items:center;position:relative;min-height:520px;overflow:hidden}
+  .pd-art::after{content:"";position:absolute;right:0;top:0;bottom:0;width:16px;background:var(--mint)}
+  .pd-info{background:#fff;border-radius:40px;padding:0 0 32px;box-shadow:var(--shadow);overflow:hidden}
+  .pd-top{height:56px;background:var(--peach);border-radius:0 0 50% 50%/0 0 100% 100%;margin:0 -10% 0;width:120%}
+  .pd-body{padding:18px 36px 0}
+  .pd-body h1{font-size:34px;font-weight:600;margin:6px 0 4px}
+  .stars{color:var(--yellow);font-size:18px;letter-spacing:2px}
+  .pd-price{font-size:30px;font-weight:800;margin:14px 0}
+  .stat{display:flex;align-items:center;gap:16px;padding:12px 0}
+  .stat .need-ico{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(31,35,64,.08)}
+  .stat b{display:block;font-size:16px}
+  .stat small{color:var(--muted);font-weight:700;font-size:14px}
+  .sizes{display:flex;gap:10px;margin:8px 0 18px}
+  .size{padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800}
+  .size.on{border-color:var(--coral);background:var(--coral);color:#fff}
+  .qty{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:6px}
+  .qty button{width:38px;height:38px;border-radius:50%;background:#fff;font-weight:800;font-size:18px}
+  .qty span{min-width:28px;text-align:center;font-weight:800}
+  .buy{display:flex;gap:14px;align-items:center;margin-top:10px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:50}
+  .toast.show{transform:translate(-50%,0)}
+
+  /* CART */
+  .two{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin:20px 0 80px;align-items:start}
+  .panel{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .line{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+  .line:last-child{border-bottom:0}
+  .line .art{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;flex-shrink:0}
+  .line .grow{flex:1}
+  .line b{display:block}
+  .line small{color:var(--muted);font-weight:700}
+  .remove{background:none;color:var(--muted);font-weight:800;font-size:13px}
+  .sum{display:flex;justify-content:space-between;padding:8px 0;font-weight:700}
+  .sum.total{font-size:20px;font-weight:800;border-top:2px dashed var(--line);margin-top:8px;padding-top:16px}
+  .empty{text-align:center;padding:40px 0}
+
+  /* FORM */
+  form .grp{display:grid;gap:12px;margin-bottom:24px}
+  form h2{font-size:22px;font-weight:600;margin-bottom:14px}
+  .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .r3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+  input,select{width:100%;font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:18px;padding:16px 18px;outline:none;transition:border-color .15s, background .15s}
+  input::placeholder{color:var(--muted);font-weight:700}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231F2340' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+  select:invalid{color:var(--muted)}
+  input:focus,select:focus{border-color:var(--peach-deep);background:#fff}
+  .invalid{border-color:var(--error)!important;background:#FFF0F0!important;box-shadow:0 0 0 4px rgba(229,72,77,.15)}
+  .err-msg{color:var(--error);font-weight:800;font-size:13px;margin:-4px 0 0 6px;display:none}
+  .err-msg.show{display:block}
+
+  /* CONFIRM */
+  .done{text-align:center;max-width:560px;margin:40px auto 100px;background:#fff;border-radius:40px;padding:48px 36px;box-shadow:var(--shadow)}
+  .done h1{font-size:38px;font-weight:600;margin:20px 0 10px}
+  .done p{color:#6b6f85;font-weight:600}
+
+  footer{padding:36px 0 48px;color:var(--muted);font-weight:700;font-size:14px;text-align:center}
+
+  @media (max-width:900px){
+    .hero,.pd,.two{grid-template-columns:1fr}
+    .hero-art{min-height:380px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .promo{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr 1fr;gap:12px}
+    .hero-copy{padding:40px 24px}
+    .r2,.r3{grid-template-columns:1fr}
+    .pd-body{padding:18px 22px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#home" class="brand" aria-label="Pawsley home">
+      <span class="brand-dot" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#F47A55"><circle cx="6" cy="9" r="2.4"/><circle cx="10" cy="5" r="2.4"/><circle cx="14" cy="5" r="2.4"/><circle cx="18" cy="9" r="2.4"/><path d="M12 10c-3.5 0-6 4-6 6.5 0 2 1.6 3 3.3 3 1.2 0 1.8-.6 2.7-.6s1.5.6 2.7.6c1.7 0 3.3-1 3.3-3C18 14 15.5 10 12 10z"/></svg>
+      </span>
+      Pawsley
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#shop" data-nav="shop">Shop</a>
+    </nav>
+    <a href="#cart" class="cart-btn" aria-label="Cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      Cart <span class="badge" id="cartCount">0</span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Good food.<br>Happy pup.</h1>
+        <p>Pawsley makes small-batch food, honest treats and everyday essentials for the dog who runs your house.</p>
+        <div><a href="#shop" class="btn">Shop the pantry
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="hero-art">
+        <svg width="340" height="340" viewBox="0 0 340 340" aria-hidden="true">
+          <circle cx="170" cy="180" r="140" fill="#FFD0BE"/>
+          <!-- confetti -->
+          <circle cx="60" cy="90" r="7" fill="#fff"/><circle cx="290" cy="250" r="6" fill="#fff"/>
+          <rect x="270" y="90" width="40" height="5" rx="2.5" fill="#fff" transform="rotate(20 290 92)"/>
+          <ellipse cx="70" cy="170" rx="14" ry="26" fill="#FFD84D" transform="rotate(-25 70 170)"/>
+          <ellipse cx="80" cy="260" rx="14" ry="6" fill="#9EE0DA"/>
+          <!-- tail (black, white tip) -->
+          <path d="M222 300c26-8 42-30 48-62" stroke="#1F2340" stroke-width="16" stroke-linecap="round" fill="none"/>
+          <circle cx="270" cy="238" r="9" fill="#fff"/>
+          <!-- body: black coat, white chest -->
+          <path d="M112 330c0-72 16-128 58-128s58 56 58 128z" fill="#1F2340"/>
+          <path d="M145 330c0-58 8-106 25-106s25 48 25 106z" fill="#fff"/>
+          <!-- blue harness -->
+          <path d="M120 262c30 14 70 14 100 0l4 30c-34 14-74 14-108 0z" fill="#2F8FEA"/>
+          <path d="M150 268v24M190 268v24" stroke="#1F2340" stroke-width="3" opacity=".35"/>
+          <!-- collar + tag -->
+          <rect x="128" y="194" width="84" height="16" rx="8" fill="#1F2340"/>
+          <rect x="128" y="196" width="84" height="12" rx="6" fill="#9EE0DA"/>
+          <rect x="158" y="212" width="24" height="18" rx="5" fill="#FFD84D"/>
+          <rect x="163" y="217" width="14" height="8" rx="2" fill="#1F2340"/>
+          <!-- tall pointed ears -->
+          <g transform="translate(130 110) scale(.68 .5) translate(-130 -110)">
+            <path d="M120 112 106 28c-2-10 8-14 14-8l40 58z" fill="#1F2340"/>
+            <path d="M126 96 116 44l28 38z" fill="#F7A6A0"/>
+          </g>
+          <g transform="translate(210 110) scale(.68 .5) translate(-210 -110)">
+            <path d="M220 112l14-84c2-10-8-14-14-8l-40 58z" fill="#1F2340"/>
+            <path d="M214 96l10-52-28 38z" fill="#F7A6A0"/>
+          </g>
+          <!-- head -->
+          <ellipse cx="170" cy="138" rx="58" ry="60" fill="#1F2340"/>
+          <!-- white blaze + muzzle -->
+          <path d="M170 86c-8 0-11 18-12 34-2 20-30 30-30 52 0 14 20 22 42 22s42-8 42-22c0-22-28-32-30-52-1-16-4-34-12-34z" fill="#fff"/>
+          <!-- eyes (warm brown) -->
+          <circle cx="144" cy="132" r="8" fill="#8A4B22"/><circle cx="196" cy="132" r="8" fill="#8A4B22"/>
+          <circle cx="144" cy="132" r="4.5" fill="#1F2340"/><circle cx="196" cy="132" r="4.5" fill="#1F2340"/>
+          <circle cx="146" cy="130" r="2" fill="#fff"/><circle cx="198" cy="130" r="2" fill="#fff"/>
+          <!-- nose -->
+          <ellipse cx="170" cy="158" rx="13" ry="9" fill="#1F2340"/>
+          <!-- open happy mouth + long tongue -->
+          <path d="M144 170c8 16 18 20 26 20s18-4 26-20c-8 4-17 6-26 6s-18-2-26-6z" fill="#1F2340"/>
+          <path d="M158 180c0 26 6 34 12 34s12-8 12-34z" fill="#F47A8A"/>
+          <path d="M170 186v20" stroke="#D85A6C" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="hero-card">
+          <div class="need">
+            <div class="need-ico" style="background:var(--mint)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4a3 3 0 0 0-2.6 4.5L3 10a3 3 0 1 0 4.5 4l6.5-6.5A3 3 0 1 0 10 3L8.5 4.5A3 3 0 0 0 7 4zm10 6-6.5 6.5A3 3 0 1 0 14 21l1.5-1.5A3 3 0 1 0 20 14l1.5-1.5A3 3 0 0 0 17 10z"/></svg></div>
+            <div style="flex:1"><b>Lunch is served</b><div class="bar"><span style="width:78%"></span></div></div>
+          </div>
+          <div class="need">
+            <div class="need-ico" style="background:var(--blue)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><circle cx="6" cy="9" r="2.2"/><circle cx="10" cy="5" r="2.2"/><circle cx="14" cy="5" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M12 10c-3.5 0-6 4-6 6.5 0 2 1.6 3 3.3 3 1.2 0 1.8-.6 2.7-.6s1.5.6 2.7.6c1.7 0 3.3-1 3.3-3C18 14 15.5 10 12 10z"/></svg></div>
+            <div style="flex:1"><b>Treat after the walk</b><div class="bar"><span style="width:42%"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Everything they need</h2>
+    <p class="sub">Four aisles. Zero filler.</p>
+    <div class="needs-row" id="needsRow"></div>
+
+    <div class="promo">
+      <div><div class="need-ico" style="background:var(--yellow)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Fresh in 48 hours</h3><p>Every bag is packed the week it ships, never sitting in a warehouse.</p></div>
+      <div><div class="need-ico" style="background:var(--mint)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></svg></div><h3>Vet-checked recipes</h3><p>Formulated with a board-certified nutritionist for every life stage.</p></div>
+      <div><div class="need-ico" style="background:var(--peach-deep)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11z"/></svg></div><h3>Free shipping $49+</h3><p>And if your dog turns their nose up, the first bag is on us.</p></div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="view" id="view-shop">
+    <h1 class="section-title" style="margin-top:24px">What does your pup need?</h1>
+    <div class="tabs" role="list">
+      <span class="tab on" role="listitem">All</span>
+      <span class="tab" role="listitem">Food</span>
+      <span class="tab" role="listitem">Treats</span>
+      <span class="tab" role="listitem">Grooming</span>
+      <span class="tab" role="listitem">Gear</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- PRODUCT -->
+  <section class="view" id="view-product">
+    <a href="#shop" class="crumb">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      Back to shop
+    </a>
+    <div class="pd">
+      <div class="pd-art" id="pdArt"></div>
+      <div class="pd-info">
+        <div class="pd-top"></div>
+        <div class="pd-body">
+          <span class="card tag" style="all:unset;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)">DRY FOOD · ADULT</span>
+          <h1 id="pdName"></h1>
+          <div class="stars" aria-label="4.8 out of 5 stars">★★★★★ <span style="color:var(--muted);font-size:14px;font-weight:700;letter-spacing:0">4.8 · 1,204 reviews</span></div>
+          <div class="pd-price" id="pdPrice"></div>
+
+          <div class="stat">
+            <div class="need-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#6FCFCB"><path d="M12 2s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></svg></div>
+            <div><b>Protein</b><small>32% · wild-caught salmon</small></div>
+          </div>
+          <div class="stat">
+            <div class="need-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFD84D"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+            <div><b>Energy level</b><small>Moderate to active dogs</small></div>
+          </div>
+          <div class="stat">
+            <div class="need-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#F47A55"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11z"/></svg></div>
+            <div><b>Sensitive tummy</b><small>Grain-free · no chicken</small></div>
+          </div>
+
+          <h3 style="font-size:18px;margin-top:14px">Bag size</h3>
+          <div class="sizes" id="sizes"></div>
+
+          <div class="buy">
+            <div class="qty">
+              <button type="button" id="qMinus" aria-label="Decrease quantity">−</button>
+              <span id="qVal" aria-live="polite">1</span>
+              <button type="button" id="qPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn" id="addBtn" style="flex:1;justify-content:center">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART -->
+  <section class="view" id="view-cart">
+    <h1 class="section-title" style="margin-top:24px">Your cart</h1>
+    <div class="two">
+      <div class="panel" id="cartLines"></div>
+      <div class="panel" id="cartSummary"></div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section class="view" id="view-checkout">
+    <h1 class="section-title" style="margin-top:24px">Checkout</h1>
+    <div class="two">
+      <form class="panel" id="checkoutForm" novalidate>
+        <div class="grp">
+          <h2>Contact</h2>
+          <input type="email" name="email" placeholder="Email address" autocomplete="email" required>
+          <input type="tel" name="phone" id="phone" placeholder="Phone number" autocomplete="tel" required>
+          <div class="err-msg" id="phoneErr">Wrong format</div>
+        </div>
+        <div class="grp">
+          <h2>Shipping address</h2>
+          <div class="r2">
+            <input name="first" placeholder="First name" autocomplete="given-name" required>
+            <input name="last" placeholder="Last name" autocomplete="family-name" required>
+          </div>
+          <input name="address" placeholder="Street address" autocomplete="address-line1" required>
+          <input name="address2" placeholder="Apt, suite, etc. (optional)" autocomplete="address-line2">
+          <div class="r3">
+            <input name="city" placeholder="City" autocomplete="address-level2" required>
+            <select name="state" id="state" tabindex="-1" required>
+              <option value="" disabled selected>State</option>
+            </select>
+            <input name="zip" placeholder="ZIP" inputmode="numeric" autocomplete="postal-code" required>
+          </div>
+        </div>
+        <div class="grp">
+          <h2>Payment</h2>
+          <input name="card" placeholder="Card number" inputmode="numeric" autocomplete="cc-number" required>
+          <div class="r2">
+            <input name="exp" placeholder="MM / YY" autocomplete="cc-exp" required>
+            <input name="cvc" placeholder="CVC" inputmode="numeric" autocomplete="cc-csc" required>
+          </div>
+        </div>
+        <button class="btn full" type="submit">Place order</button>
+      </form>
+      <div class="panel" id="checkoutSummary"></div>
+    </div>
+  </section>
+
+  <!-- CONFIRM -->
+  <section class="view" id="view-done">
+    <div class="done">
+      <div class="bubble" style="background:var(--mint);margin:0 auto">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+      </div>
+      <h1>Order placed!</h1>
+      <p id="doneMsg">Tails are wagging. We'll email you when it ships.</p>
+      <a href="#home" class="btn" style="margin-top:16px">Back home</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Pawsley Provisions Co. · A fictional company for demo purposes</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Illustrations ---------- */
+const art = {
+  kibble:(s=120)=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120"><path d="M30 26h60l6 80H24z" fill="#F47A55"/><path d="M30 26h60l-4-10H34z" fill="#E0663F"/><rect x="34" y="48" width="52" height="34" rx="10" fill="#fff"/><ellipse cx="52" cy="65" rx="8" ry="6" fill="#FFD84D"/><ellipse cx="68" cy="63" rx="7" ry="5" fill="#FF8A5B"/><ellipse cx="60" cy="72" rx="6" ry="4" fill="#9EE0DA"/><circle cx="60" cy="94" r="5" fill="#FFD84D"/></svg>`,
+  can:(s=120)=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120"><ellipse cx="60" cy="34" rx="30" ry="9" fill="#2F8FEA"/><rect x="30" y="34" width="60" height="56" fill="#5BB6F5"/><ellipse cx="60" cy="90" rx="30" ry="9" fill="#2F8FEA"/><rect x="30" y="50" width="60" height="24" fill="#fff"/><path d="M44 62h32" stroke="#F47A55" stroke-width="6" stroke-linecap="round"/></svg>`,
+  biscuit:(s=120)=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120"><g transform="rotate(-25 60 60)"><path d="M30 48a12 12 0 1 1 14-14h32a12 12 0 1 1 14 14v24a12 12 0 1 1-14 14H44a12 12 0 1 1-14-14z" fill="#E8A75C"/><circle cx="50" cy="58" r="3" fill="#B97A35"/><circle cx="66" cy="52" r="3" fill="#B97A35"/><circle cx="70" cy="68" r="3" fill="#B97A35"/></g></svg>`,
+  chew:(s=120)=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120"><rect x="26" y="52" width="68" height="16" rx="8" fill="#C9743F" transform="rotate(-30 60 60)"/><rect x="30" y="62" width="64" height="14" rx="7" fill="#E08E52" transform="rotate(15 60 60)"/></svg>`,
+  shampoo:(s=120)=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120"><rect x="52" y="14" width="16" height="14" rx="3" fill="#1F2340"/><path d="M40 40c0-8 8-12 20-12s20 4 20 12v54a10 10 0 0 1-10 10H50a10 10 0 0 1-10-10z" fill="#fff"/><path d="M40 62h40v32a10 10 0 0 1-10 10H50a10 10 0 0 1-10-10z" fill="#FFD84D"/><circle cx="84" cy="34" r="6" fill="#fff" opacity=".8"/><circle cx="92" cy="48" r="4" fill="#fff" opacity=".8"/></svg>`,
+  rope:(s=120)=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120"><path d="M28 84c20-40 44-10 64-50" stroke="#F47A55" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M28 84c20-40 44-10 64-50" stroke="#fff" stroke-width="14" stroke-dasharray="6 10" stroke-linecap="butt" fill="none"/><circle cx="26" cy="88" r="12" fill="#2F8FEA"/><circle cx="94" cy="30" r="12" fill="#2F8FEA"/></svg>`,
+  bowl:(s=120)=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120"><path d="M18 58h84l-10 34H28z" fill="#2F8FEA"/><ellipse cx="60" cy="58" rx="42" ry="10" fill="#5BB6F5"/><ellipse cx="60" cy="58" rx="32" ry="6" fill="#9EE0DA"/><path d="M60 22s10 11 10 18a10 10 0 0 1-20 0c0-7 10-18 10-18z" fill="#fff"/></svg>`,
+  leash:(s=120)=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120"><path d="M34 30c-12 0-14 20 0 20h10c30 0 40 30 40 46" stroke="#1F2340" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M34 30c-12 0-14 20 0 20h10c30 0 40 30 40 46" stroke="#FFD84D" stroke-width="3" stroke-dasharray="4 6" fill="none"/><rect x="74" y="92" width="20" height="14" rx="4" fill="#F47A55"/></svg>`
+};
+
+/* ---------- Catalog (8 items) ---------- */
+const products = [
+  {id:'salmon-kibble', name:'Wild Salmon & Sweet Potato Kibble', cat:'Food', price:42.00, bg:'var(--peach)', art:'kibble', clickable:true, badge:'BESTSELLER'},
+  {id:'garden-stew', name:'Turkey Garden Stew (6-pack)', cat:'Food', price:21.50, bg:'var(--mint)', art:'can'},
+  {id:'pb-biscuits', name:'Peanut Butter Oat Biscuits', cat:'Treats', price:9.00, bg:'var(--sun)', art:'biscuit'},
+  {id:'bully-sticks', name:'Slow-Smoked Chew Sticks', cat:'Treats', price:14.00, bg:'#FFE3D6', art:'chew'},
+  {id:'oat-shampoo', name:'Oatmeal & Aloe Pup Shampoo', cat:'Grooming', price:16.00, bg:'var(--teal)', art:'shampoo'},
+  {id:'rope-tug', name:'Braided Cotton Tug Rope', cat:'Gear', price:12.00, bg:'var(--sun)', art:'rope'},
+  {id:'ceramic-bowl', name:'Non-Tip Ceramic Water Bowl', cat:'Gear', price:24.00, bg:'#FFE3D6', art:'bowl'},
+  {id:'glow-leash', name:'Reflective Night-Walk Leash', cat:'Gear', price:28.00, bg:'var(--mint)', art:'leash'}
+];
+const sizes = [{label:'4 lb', mult:.5},{label:'12 lb', mult:1},{label:'24 lb', mult:1.8}];
+const money = n => '$' + n.toFixed(2);
+const byId = id => products.find(p => p.id === id);
+
+/* Home: need bubbles */
+document.getElementById('needsRow').innerHTML = [
+  ['FOOD','var(--peach)','kibble'],['TREATS','var(--yellow)','biscuit'],['GROOMING','var(--mint)','shampoo'],['GEAR','var(--peach-deep)','leash']
+].map(([l,bg,a]) => `<a href="#shop" class="need-bubble"><span class="bubble" style="background:${bg}">${art[a](76)}</span>${l}</a>`).join('');
+
+/* Shop grid */
+document.getElementById('grid').innerHTML = products.map(p => {
+  const inner = `
+    ${p.badge ? `<span class="ribbon">${p.badge}</span>` : ''}
+    <div class="art" style="background:${p.bg}">${art[p.art](110)}</div>
+    <span class="tag">${p.cat}</span>
+    <h3>${p.name}</h3>
+    <div class="row"><span class="price">${money(p.price)}</span>
+      ${p.clickable
+        ? `<span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>`
+        : `<span class="soon">Coming soon</span>`}
+    </div>`;
+  return p.clickable ? `<a class="card" href="#product/${p.id}">${inner}</a>` : `<div class="card">${inner}</div>`;
+}).join('');
+
+/* ---------- Cart state ---------- */
+let cart = [];
+let pd = {id:null, size:1, qty:1};
+const cartCount = () => cart.reduce((n,l) => n + l.qty, 0);
+const subtotal = () => cart.reduce((n,l) => n + l.price * l.qty, 0);
+function updateBadge(){ document.getElementById('cartCount').textContent = cartCount(); }
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+/* Product page */
+function renderProduct(id){
+  const p = byId(id);
+  if (!p || !p.clickable) { location.hash = '#shop'; return; }
+  if (pd.id !== id) pd = {id, size:1, qty:1};
+  document.getElementById('pdArt').innerHTML = art[p.art](320);
+  document.getElementById('pdName').textContent = p.name;
+  document.getElementById('sizes').innerHTML = sizes.map((s,i) =>
+    `<button type="button" class="size ${i===pd.size?'on':''}" data-i="${i}" aria-pressed="${i===pd.size}">${s.label}</button>`).join('');
+  document.getElementById('pdPrice').textContent = money(p.price * sizes[pd.size].mult);
+  document.getElementById('qVal').textContent = pd.qty;
+}
+document.getElementById('sizes').addEventListener('click', e => {
+  const b = e.target.closest('.size'); if (!b) return;
+  pd.size = +b.dataset.i; renderProduct(pd.id);
+});
+document.getElementById('qMinus').onclick = () => { pd.qty = Math.max(1, pd.qty - 1); renderProduct(pd.id); };
+document.getElementById('qPlus').onclick = () => { pd.qty = Math.min(20, pd.qty + 1); renderProduct(pd.id); };
+document.getElementById('addBtn').onclick = () => {
+  const p = byId(pd.id), s = sizes[pd.size];
+  const key = p.id + '|' + s.label;
+  const existing = cart.find(l => l.key === key);
+  if (existing) existing.qty += pd.qty;
+  else cart.push({key, id:p.id, name:p.name, size:s.label, price:p.price * s.mult, qty:pd.qty, art:p.art, bg:p.bg});
+  updateBadge();
+  toast(`Added ${pd.qty} × ${p.name} to cart`);
+  setTimeout(() => location.hash = '#cart', 450);
+};
+
+/* Cart + summaries */
+function summaryHTML(withButton){
+  const sub = subtotal(), ship = sub >= 49 || sub === 0 ? 0 : 5.99, tax = sub * .08;
+  return `<h2 style="font-size:22px;font-weight:600;margin-bottom:12px">Order summary</h2>
+    ${!withButton ? cart.map(l => `<div class="sum" style="font-weight:600"><span>${l.qty} × ${l.name} <small style="color:var(--muted)">(${l.size})</small></span><span>${money(l.price*l.qty)}</span></div>`).join('') + '<hr style="border:0;border-top:1px solid var(--line);margin:10px 0">' : ''}
+    <div class="sum"><span>Subtotal</span><span>${money(sub)}</span></div>
+    <div class="sum"><span>Shipping</span><span>${ship ? money(ship) : 'Free'}</span></div>
+    <div class="sum"><span>Est. tax</span><span>${money(tax)}</span></div>
+    <div class="sum total"><span>Total</span><span>${money(sub + ship + tax)}</span></div>
+    ${withButton ? `<a href="#checkout" class="btn full" style="margin-top:18px">Checkout</a>` : ''}`;
+}
+function renderCart(){
+  const lines = document.getElementById('cartLines');
+  if (!cart.length){
+    lines.innerHTML = `<div class="empty"><div class="bubble" style="background:var(--peach);margin:0 auto 16px">${art.bowl(70)}</div><h3 style="font-size:22px">Your bowl is empty</h3><p class="sub" style="margin:8px 0 20px">Let's find something tasty.</p><a href="#shop" class="btn">Go shopping</a></div>`;
+    document.getElementById('cartSummary').innerHTML = summaryHTML(false).replace(/<hr[^>]*>/,'');
+    return;
+  }
+  lines.innerHTML = cart.map((l,i) => `
+    <div class="line">
+      <div class="art" style="background:${l.bg}">${art[l.art](60)}</div>
+      <div class="grow"><b>${l.name}</b><small>${l.size} · ${money(l.price)} each</small></div>
+      <div class="qty">
+        <button type="button" data-a="dec" data-i="${i}" aria-label="Decrease">−</button>
+        <span>${l.qty}</span>
+        <button type="button" data-a="inc" data-i="${i}" aria-label="Increase">+</button>
+      </div>
+      <button type="button" class="remove" data-a="rm" data-i="${i}">Remove</button>
+    </div>`).join('');
+  document.getElementById('cartSummary').innerHTML = summaryHTML(true);
+}
+document.getElementById('cartLines').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const l = cart[+b.dataset.i];
+  if (b.dataset.a === 'inc') l.qty++;
+  if (b.dataset.a === 'dec') l.qty = Math.max(1, l.qty - 1);
+  if (b.dataset.a === 'rm') cart.splice(+b.dataset.i, 1);
+  updateBadge(); renderCart();
+});
+
+/* ---------- Checkout form ---------- */
+const states = ['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
+const stateSel = document.getElementById('state');
+stateSel.insertAdjacentHTML('beforeend', states.map(s => `<option value="${s}">${s}</option>`).join(''));
+
+const form = document.getElementById('checkoutForm');
+const phone = document.getElementById('phone');
+const phoneErr = document.getElementById('phoneErr');
+const PHONE_RE = /^\d{3}-\d{3}-\d{4}$/;
+
+// Clear the red mark as soon as the user edits a field
+form.addEventListener('input', e => e.target.classList.remove('invalid'));
+form.addEventListener('change', e => e.target.classList.remove('invalid'));
+phone.addEventListener('input', () => phoneErr.classList.remove('show'));
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let firstBad = null;
+  [...form.elements].forEach(el => {
+    if (!el.name) return;
+    let bad = el.required && !el.value.trim();
+    if (el === phone && el.value.trim() && !PHONE_RE.test(el.value.trim())) bad = true; // e.g. 5551234567
+    if (el.name === 'zip' && !/^\d{5}$/.test(el.value.trim())) bad = true; // exactly 5 digits
+    el.classList.toggle('invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  phoneErr.classList.toggle('show', phone.classList.contains('invalid') && !!phone.value.trim());
+  if (firstBad){ firstBad.focus(); toast('Please fix the highlighted fields'); return; }
+
+  const name = form.first.value.trim();
+  document.getElementById('doneMsg').textContent =
+    `Thanks, ${name}! Your order of ${cartCount()} item${cartCount()===1?'':'s'} is on its way to ${form.city.value.trim()}, ${form.state.value}.`;
+  cart = []; updateBadge(); form.reset();
+  location.hash = '#done';
+});
+
+/* ---------- Router ---------- */
+function route(){
+  const h = location.hash.slice(1) || 'home';
+  const [view, arg] = h.split('/');
+  let target = ['home','shop','product','cart','checkout','done'].includes(view) ? view : 'home';
+  if (target === 'checkout' && !cart.length) { location.hash = '#cart'; return; }
+  if (target === 'product') renderProduct(arg);
+  if (target === 'cart') renderCart();
+  if (target === 'checkout') document.getElementById('checkoutSummary').innerHTML = summaryHTML(false);
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + target));
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === target || (target==='product' && a.dataset.nav==='shop')));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
